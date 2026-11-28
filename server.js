@@ -263,6 +263,9 @@ async function daftarDestinasi(req, res, url, versi) {
   for (const item of data) {
     hasil.push(await bentukKeluar(versi, item));
   }
+  if (versi === "v1") {
+    res.setHeader("Sunset", "Wed, 31 Dec 2025 23:59:59 GMT");
+  }
   kirimJSON(res, 200, hasil);
 }
 
@@ -271,6 +274,9 @@ async function detailDestinasi(req, res, id, versi) {
   const item = data.find((d) => d.id === id);
   if (!item) {
     return kirimError(res, 404, `Destinasi dengan id ${id} tidak ditemukan`);
+  }
+  if (versi === "v1") {
+    res.setHeader("Sunset", "Wed, 31 Dec 2025 23:59:59 GMT");
   }
   kirimJSON(res, 200, await bentukKeluar(versi, item));
 }
