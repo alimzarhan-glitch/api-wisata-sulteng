@@ -1,0 +1,23 @@
+meta {
+  name: No 02 - GET destinations (API key salah)
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/destinations
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: abc
+}
+
+docs {
+  Skenario: No 2
+  API Key: abc (salah/tidak dikenal)
+  Token: -
+  Body: -
+  Hasil yang Diharapkan: 401
+}

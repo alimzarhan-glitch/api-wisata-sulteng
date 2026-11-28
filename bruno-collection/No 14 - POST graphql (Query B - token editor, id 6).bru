@@ -1,0 +1,31 @@
+meta {
+  name: No 14 - POST graphql (Query B - token editor)
+  type: http
+  seq: 14
+}
+
+post {
+  url: http://localhost:3000/graphql
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_editor}}
+}
+
+body:json {
+  {
+    "query": "mutation { createDestination(name: \"Pulau Kadidiri\", category: \"bahari\", regionId: 4) { id name } }"
+  }
+}
+
+docs {
+  Skenario: No 14 (Kode 5.34 - Query B)
+  API Key: benar
+  Token: editor
+  Body: Query B (mutation createDestination dengan token editor)
+  Hasil yang Diharapkan: 200, id "6"
+  Catatan: Jalankan No 05 terlebih dahulu
+}

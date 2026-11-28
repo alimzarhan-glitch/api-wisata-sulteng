@@ -1,0 +1,36 @@
+meta {
+  name: No 06 - POST login (Body C - kredensial admin)
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:3000/login
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "username": "admin",
+    "password": "tadulako2026"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.token) {
+    bru.setVar("token_admin", res.body.token);
+  }
+}
+
+docs {
+  Skenario: No 6 (Kode 5.34 - Body C)
+  API Key: benar
+  Token: -
+  Body: Body C (username admin, password benar: tadulako2026)
+  Hasil yang Diharapkan: 200, token admin
+}

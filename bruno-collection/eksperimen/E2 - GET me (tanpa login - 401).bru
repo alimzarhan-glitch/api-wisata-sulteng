@@ -1,0 +1,20 @@
+meta {
+  name: E2 - GET me (tanpa login - 401)
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:3000/me
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+docs {
+  Eksperimen 2: Mengakses profil GET /me tanpa login
+  Hasil Diharapkan: 401 Unauthorized
+}

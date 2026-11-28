@@ -1,0 +1,29 @@
+meta {
+  name: No 13 - POST graphql (Query B - tanpa token)
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:3000/graphql
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "query": "mutation { createDestination(name: \"Pulau Kadidiri\", category: \"bahari\", regionId: 4) { id name } }"
+  }
+}
+
+docs {
+  Skenario: No 13 (Kode 5.34 - Query B)
+  API Key: benar
+  Token: -
+  Body: Query B (mutation createDestination tanpa token login)
+  Hasil yang Diharapkan: 200, ada errors
+}

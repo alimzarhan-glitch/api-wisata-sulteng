@@ -1,0 +1,33 @@
+meta {
+  name: E1 - POST destinations (viewer - ditolak 403)
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/destinations
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_viewer}}
+}
+
+body:json {
+  {
+    "name": "Pantai Talise Indah",
+    "category": "pantai",
+    "regionId": 1
+  }
+}
+
+vars:pre-request {
+  token_viewer: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwidXNlcm5hbWUiOiJ2aWV3ZXIiLCJyb2xlIjoidmlld2VyIiwiZXhwIjoxNzkzNTUzNjA1fQ.gf0IqHKJWnrBtxkirh2Q24RMDlSvj6xmP0rIsl3vdRQ
+}
+
+docs {
+  Eksperimen 1: Viewer mencoba menambah data via POST
+  Hasil Diharapkan: 403 Forbidden dengan pesan menyebutkan role viewer
+}

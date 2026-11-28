@@ -1,0 +1,36 @@
+meta {
+  name: No 05 - POST login (Body B - kredensial editor)
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3000/login
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "username": "editor",
+    "password": "kaledo2026"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.token) {
+    bru.setVar("token_editor", res.body.token);
+  }
+}
+
+docs {
+  Skenario: No 5 (Kode 5.34 - Body B)
+  API Key: benar
+  Token: -
+  Body: Body B (username editor, password benar: kaledo2026)
+  Hasil yang Diharapkan: 200, token editor
+}

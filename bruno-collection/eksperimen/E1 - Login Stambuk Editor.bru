@@ -1,0 +1,33 @@
+meta {
+  name: E1 - Login Stambuk Editor
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/login
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "username": "F5512520081",
+    "password": "kaledo2026"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.token) {
+    bru.setVar("token_editor", res.body.token);
+  }
+}
+
+docs {
+  Tugas Butir 2: Login pengguna stambuk F5512520081 dengan role editor
+  Hasil Diharapkan: 200 OK + token tersimpan ke token_editor
+}

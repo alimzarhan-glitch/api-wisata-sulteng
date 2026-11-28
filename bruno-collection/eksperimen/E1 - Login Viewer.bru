@@ -1,0 +1,33 @@
+meta {
+  name: E1 - Login Viewer
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/login
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "username": "viewer",
+    "password": "viewer2026"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.token) {
+    bru.setVar("token_viewer", res.body.token);
+  }
+}
+
+docs {
+  Eksperimen 1: Login sebagai viewer
+  Hasil Diharapkan: 200 OK + token viewer disimpan ke variabel token_viewer
+}

@@ -1,0 +1,24 @@
+meta {
+  name: No 10 - DELETE destinations-6 (token palsu)
+  type: http
+  seq: 10
+}
+
+delete {
+  url: http://localhost:3000/destinations/6
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJlZGl0b3IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3OTMxMTEwNDR9.fz4uEfTmdwfI2xUF14VMEsqll2FXW8YEFvM3_ANLe0g
+}
+
+docs {
+  Skenario: No 10
+  API Key: benar
+  Token: palsu (hasil manipulasi bedah-token.js: role diubah jadi admin tetapi signature tidak cocok)
+  Body: -
+  Hasil yang Diharapkan: 401 (Tanda tangan token tidak cocok)
+}

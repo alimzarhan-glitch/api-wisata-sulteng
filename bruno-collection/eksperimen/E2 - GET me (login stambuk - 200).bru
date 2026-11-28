@@ -1,0 +1,21 @@
+meta {
+  name: E2 - GET me (login stambuk - 200)
+  type: http
+  seq: 7
+}
+
+get {
+  url: http://localhost:3000/me
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_editor}}
+}
+
+docs {
+  Eksperimen 2: Mengakses profil GET /me dengan token login
+  Hasil Diharapkan: 200 OK dengan id, username, role, dan sisaMasaBerlaku
+}

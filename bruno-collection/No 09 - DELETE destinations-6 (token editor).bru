@@ -1,0 +1,25 @@
+meta {
+  name: No 09 - DELETE destinations-6 (token editor)
+  type: http
+  seq: 9
+}
+
+delete {
+  url: http://localhost:3000/destinations/6
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_editor}}
+}
+
+docs {
+  Skenario: No 9
+  API Key: benar
+  Token: editor
+  Body: -
+  Hasil yang Diharapkan: 403 (editor tidak berhak menghapus)
+  Catatan: Jalankan No 05 terlebih dahulu agar token_editor terisi
+}

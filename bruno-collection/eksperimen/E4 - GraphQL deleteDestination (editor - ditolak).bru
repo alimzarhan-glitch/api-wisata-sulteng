@@ -1,0 +1,27 @@
+meta {
+  name: E4 - GraphQL deleteDestination (editor - ditolak)
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://localhost:3000/graphql
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_editor}}
+}
+
+body:json {
+  {
+    "query": "mutation { deleteDestination(id: 1) }"
+  }
+}
+
+docs {
+  Eksperimen 4: Menghapus data via GraphQL mutation dengan role editor
+  Hasil Diharapkan: 200 dengan field 'errors' (hanya role admin yang diizinkan)
+}

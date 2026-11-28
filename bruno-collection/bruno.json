@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Praktikum 5 - Keamanan API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

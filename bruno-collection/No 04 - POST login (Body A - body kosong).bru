@@ -1,0 +1,30 @@
+meta {
+  name: No 04 - POST login (Body A - kredensial salah)
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/login
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "username": "editor",
+    "password": "palu2026"
+  }
+}
+
+docs {
+  Skenario: No 4 (Kode 5.34 - Body A)
+  API Key: benar
+  Token: -
+  Body: Body A (username editor, password salah: palu2026)
+  Hasil yang Diharapkan: 401
+}

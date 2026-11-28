@@ -1,0 +1,25 @@
+meta {
+  name: No 15 - DELETE destinations-6 (token admin) ulang
+  type: http
+  seq: 15
+}
+
+delete {
+  url: http://localhost:3000/destinations/6
+  body: none
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_admin}}
+}
+
+docs {
+  Skenario: No 15
+  API Key: benar
+  Token: admin
+  Body: -
+  Hasil yang Diharapkan: 204 (destinasi id 6 berhasil dihapus kembali)
+  Catatan: Jalankan No 06 dan No 08 terlebih dahulu. Jika No 11 sudah dijalankan, jalankan No 08 lagi untuk membuat ulang id 6
+}

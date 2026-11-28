@@ -1,0 +1,29 @@
+meta {
+  name: E3 - POST login gagal 3x (rate limit 429)
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://localhost:3000/login
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "username": "F5512520081",
+    "password": "passwordsalah"
+  }
+}
+
+docs {
+  Eksperimen 3: Percobaan login gagal berturut-turut
+  Jalankan 1x: 401
+  Jalankan 2x: 401
+  Jalankan 3x: 429 Too Many Requests (dikunci selama 60 detik)
+}

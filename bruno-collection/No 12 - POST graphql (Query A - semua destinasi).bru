@@ -1,0 +1,29 @@
+meta {
+  name: No 12 - POST graphql (Query A - semua destinasi)
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:3000/graphql
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+}
+
+body:json {
+  {
+    "query": "query { destinations { name } }"
+  }
+}
+
+docs {
+  Skenario: No 12 (Kode 5.34 - Query A)
+  API Key: benar
+  Token: -
+  Body: Query A (query { destinations { name } })
+  Hasil yang Diharapkan: 200, ada data
+}

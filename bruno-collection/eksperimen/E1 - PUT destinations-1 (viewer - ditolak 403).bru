@@ -1,0 +1,29 @@
+meta {
+  name: E1 - PUT destinations-1 (viewer - ditolak 403)
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:3000/destinations/1
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_viewer}}
+}
+
+body:json {
+  {
+    "name": "Danau Poso Indah",
+    "category": "danau",
+    "regionId": 2
+  }
+}
+
+docs {
+  Eksperimen 1: Viewer mencoba mengubah data via PUT
+  Hasil Diharapkan: 403 Forbidden dengan pesan menyebutkan role viewer
+}

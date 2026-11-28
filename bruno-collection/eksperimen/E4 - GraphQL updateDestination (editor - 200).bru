@@ -1,0 +1,27 @@
+meta {
+  name: E4 - GraphQL updateDestination (editor - 200)
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:3000/graphql
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_editor}}
+}
+
+body:json {
+  {
+    "query": "mutation { updateDestination(id: 1, name: \"Danau Poso Asri\") { id name category regionId } }"
+  }
+}
+
+docs {
+  Eksperimen 4: Mengubah data via GraphQL mutation dengan role editor
+  Hasil Diharapkan: 200 OK dengan data terupdate
+}

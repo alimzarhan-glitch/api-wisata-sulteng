@@ -1,0 +1,27 @@
+meta {
+  name: E4 - GraphQL deleteDestination (admin - 200)
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:3000/graphql
+  body: json
+  auth: none
+}
+
+headers {
+  x-api-key: sulteng-mobile-7f3a9c21
+  Authorization: Bearer {{token_admin}}
+}
+
+body:json {
+  {
+    "query": "mutation { deleteDestination(id: 6) }"
+  }
+}
+
+docs {
+  Eksperimen 4: Menghapus data via GraphQL mutation dengan role admin
+  Hasil Diharapkan: 200 OK dengan { "data": { "deleteDestination": true } }
+}
