@@ -77,7 +77,7 @@ function bacaBody(req) {
 			try {
 				resolve(JSON.parse(body));
 			} catch (err) {
-				reject(buatError(400, "Body request bukan JSON yang valid"));
+				reject(buatError(400, "Body request bukan sebuah JSON yang valid"));
 			}
 		});
 		req.on("error", reject);
